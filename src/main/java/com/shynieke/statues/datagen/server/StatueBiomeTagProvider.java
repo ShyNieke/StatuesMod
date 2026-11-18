@@ -27,6 +27,6 @@ public class StatueBiomeTagProvider extends BiomeTagsProvider {
 				!resourceKey.equals(Biomes.DEEP_DARK) && !resourceKey.equals(Biomes.MUSHROOM_FIELDS)
 		).toList();
 		this.tag(StatueTags.CAN_SPAWN_STATUE_BAT).addAll(list);
-		this.tag(StatueTags.CAN_SPAWN_FEWER_STATUE_BAT).addAll(list);
+		this.tag(StatueTags.CAN_SPAWN_FEWER_STATUE_BAT).add(Biomes.WARPED_FOREST);
 	}
 }
