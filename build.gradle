@@ -104,10 +104,6 @@ repositories {
     maven {
         url = "https://maven.shedaniel.me/"
     }
-    maven {
-        name = "OctoStudios"
-        url = uri("https://maven.octo-studios.com/releases")
-    }
     exclusiveContent {
         forRepository {
             maven {
@@ -135,7 +131,7 @@ dependencies {
 
 //    implementation "com.blamejared.crafttweaker:CraftTweaker-neoforge-${mc_version}:${crafttweaker_version}"
 
-    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 
 //    compileOnly "vazkii.patchouli:patchouli-neoforge:${patchouli_version}"
