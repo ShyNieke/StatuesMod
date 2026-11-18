@@ -1,1 +1,1 @@
-* Re-enable REI support
+* Fix biomes in `statues:can_spawn_fewer_statue_bat` biome tag
