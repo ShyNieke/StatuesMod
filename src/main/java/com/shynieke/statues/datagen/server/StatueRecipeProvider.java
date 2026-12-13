@@ -57,7 +57,7 @@ public class StatueRecipeProvider extends RecipeProvider {
 				.pattern("ELE")
 				.define('E', Items.EXPERIENCE_BOTTLE)
 				.define('C', StatueRegistry.STATUE_CORE)
-				.define('L', tag(Tags.Items.STORAGE_BLOCKS_LAPIS))
+				.define('L', tag(Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item()))
 				.define('Z', StatueRegistry.ZOMBIE_STATUE.get())
 				.unlockedBy("has_statue_core", has(StatueRegistry.STATUE_CORE))
 				.save(this.output);
@@ -253,9 +253,9 @@ public class StatueRecipeProvider extends RecipeProvider {
 				.upgradeType(UpgradeType.MOB_KILLER).save(this.output, Reference.modLoc("upgrade/mob_killer"));
 
 		UpgradeRecipeBuilder.upgrade(upgradeableStatues, coreTag, List.of(
-						tag(Tags.Items.STORAGE_BLOCKS_LAPIS),
-						tag(Tags.Items.STORAGE_BLOCKS_LAPIS),
-						tag(Tags.Items.STORAGE_BLOCKS_LAPIS),
+						tag(Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item()),
+						tag(Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item()),
+						tag(Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item()),
 						DataComponentIngredient.of(false, DataComponentExactPredicate.builder().build().asPatch(), Items.ENCHANTED_BOOK))).tier(1)
 				.upgradeType(UpgradeType.MOB_KILLER).save(this.output, Reference.modLoc("upgrade/mob_killer_2"));
 
@@ -287,13 +287,13 @@ public class StatueRecipeProvider extends RecipeProvider {
 				.pattern("DCD")
 				.pattern("DDD")
 				.define('P', Items.PISTON)
-				.define('C', Tags.Items.CHESTS_WOODEN)
-				.define('D', Tags.Items.COBBLESTONES_DEEPSLATE)
-				.unlockedBy("has_wooden_chest", has(Tags.Items.CHESTS_WOODEN)).save(this.output);
+				.define('C', Tags.BlockItems.CHESTS_WOODEN.item())
+				.define('D', Tags.BlockItems.COBBLESTONES_DEEPSLATE.item())
+				.unlockedBy("has_wooden_chest", has(Tags.BlockItems.CHESTS_WOODEN.item())).save(this.output);
 
 		shaped(RecipeCategory.MISC, StatueRegistry.INFO_STATUE.get())
 				.pattern(" R ").pattern("BCB").pattern("CCC")
-				.define('C', Tags.Items.COBBLESTONES)
+				.define('C', Tags.BlockItems.COBBLESTONES.item())
 				.define('B', Items.BOOK)
 				.define('R', Tags.Items.DYES_RED)
 				.unlockedBy("has_book", has(Items.BOOK)).save(this.output);
