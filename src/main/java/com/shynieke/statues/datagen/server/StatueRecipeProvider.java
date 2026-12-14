@@ -59,7 +59,7 @@ public class StatueRecipeProvider extends RecipeProvider {
 				.define('C', StatueRegistry.STATUE_CORE)
 				.define('L', tag(Tags.BlockItems.STORAGE_BLOCKS_LAPIS.item()))
 				.define('Z', StatueRegistry.ZOMBIE_STATUE.get())
-				.unlockedBy("has_statue_core", has(StatueRegistry.STATUE_CORE))
+				.unlockedBy("has_statue_core", has(StatueRegistry.STATUE_CORE.asItem()))
 				.save(this.output);
 
 		LootRecipeBuilder.loot(Ingredient.of(StatueRegistry.BABY_ZOMBIE_STATUE.get()))
@@ -305,7 +305,7 @@ public class StatueRecipeProvider extends RecipeProvider {
 
 		shapeless(RecipeCategory.MISC, StatueRegistry.STATUE_CORE)
 				.requires(StatueRegistry.CORE_FLOWER_ITEM)
-				.unlockedBy("has_core_flower", has(StatueRegistry.CORE_FLOWER_ITEM))
+				.unlockedBy("has_core_flower", has(StatueRegistry.CORE_FLOWER_ITEM.asItem()))
 				.save(this.output);
 
 	}

@@ -1,6 +1,5 @@
 package com.shynieke.statues.datagen.server;
 
-import com.shynieke.statues.Reference;
 import com.shynieke.statues.lootmodifiers.CityStatuesLootModifier;
 import com.shynieke.statues.lootmodifiers.SherdLootModifier;
 import com.shynieke.statues.lootmodifiers.SnifferLootModifier;
@@ -16,7 +15,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class StatueGLMProvider extends GlobalLootModifierProvider {
 	public StatueGLMProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(packOutput, lookupProvider, Reference.MOD_ID);
+		super(packOutput, lookupProvider);
 	}
 
 	@Override

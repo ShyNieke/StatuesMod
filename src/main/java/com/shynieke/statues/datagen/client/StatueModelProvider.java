@@ -1,6 +1,5 @@
 package com.shynieke.statues.datagen.client;
 
-import com.shynieke.statues.Reference;
 import com.shynieke.statues.blocks.AbstractBaseBlock;
 import com.shynieke.statues.blocks.CoreFlowerCropBlock;
 import com.shynieke.statues.blocks.decorative.DisplayStandBlock;
@@ -38,7 +37,7 @@ import java.util.List;
 
 public class StatueModelProvider extends ModelProvider {
 	public StatueModelProvider(PackOutput output) {
-		super(output, Reference.MOD_ID);
+		super(output);
 	}
 
 	private static final ModelTemplate PLAYER_STATUE = ModelTemplates.create("statues:player_statue", TextureSlot.PARTICLE).extend()

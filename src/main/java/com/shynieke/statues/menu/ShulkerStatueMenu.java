@@ -59,7 +59,7 @@ public class ShulkerStatueMenu extends AbstractContainerMenu {
 				if (middle >= -1 && middle <= 1)
 					continue;
 
-				this.addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, index++, xPos + x * 18, yPos + y * 18));
+				this.addSlot(new ResourceHandlerSlot(itemHandler, itemHandler::set, index++, xPos + x * 18, yPos + y * 18, Slot.Section.CONTAINER));
 			}
 		}
 
@@ -67,12 +67,12 @@ public class ShulkerStatueMenu extends AbstractContainerMenu {
 		yPos = 84;
 		for (int y = 0; y < 3; ++y) {
 			for (int x = 0; x < 9; ++x) {
-				this.addSlot(new Slot(playerInventoryIn, x + y * 9 + 9, xPos + x * 18, yPos + y * 18));
+				this.addSlot(new Slot(playerInventoryIn, x + y * 9 + 9, xPos + x * 18, yPos + y * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for (int x = 0; x < 9; ++x) {
-			this.addSlot(new Slot(playerInventoryIn, x, xPos + x * 18, yPos + 58));
+			this.addSlot(new Slot(playerInventoryIn, x, xPos + x * 18, yPos + 58, Slot.Section.HOTBAR));
 		}
 	}
 

@@ -13,7 +13,7 @@ import java.util.function.Supplier;
 public class StatueLanguageProvider extends LanguageProvider {
 
 	public StatueLanguageProvider(PackOutput packOutput) {
-		super(packOutput, Reference.MOD_ID, "en_us");
+		super(packOutput, "en_us");
 	}
 
 	@Override

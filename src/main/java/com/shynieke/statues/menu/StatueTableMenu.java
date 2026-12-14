@@ -56,27 +56,27 @@ public class StatueTableMenu extends AbstractContainerMenu {
 			throw new IllegalStateException("Item handler invalid!");
 
 		//Statue Block slot
-		this.addSlot(new TableSlot(itemHandler, 0, 80, 30));
+		this.addSlot(new TableSlot(itemHandler, 0, 80, 30, Slot.Section.INPUT));
 		//Statue Core Slot
-		this.addSlot(new TableSlot(itemHandler, 1, 8, 48));
+		this.addSlot(new TableSlot(itemHandler, 1, 8, 48, Slot.Section.INPUT));
 
 		//Catalyst slots [2, 5]
-		this.addSlot(new TableSlot(itemHandler, 2, 62, 12));
-		this.addSlot(new TableSlot(itemHandler, 3, 98, 12));
-		this.addSlot(new TableSlot(itemHandler, 4, 62, 48));
-		this.addSlot(new TableSlot(itemHandler, 5, 98, 48));
+		this.addSlot(new TableSlot(itemHandler, 2, 62, 12, Slot.Section.SECOND_INPUT));
+		this.addSlot(new TableSlot(itemHandler, 3, 98, 12, Slot.Section.SECOND_INPUT));
+		this.addSlot(new TableSlot(itemHandler, 4, 62, 48, Slot.Section.SECOND_INPUT));
+		this.addSlot(new TableSlot(itemHandler, 5, 98, 48, Slot.Section.SECOND_INPUT));
 
 		//player inventory here
 		int xPos = 8;
 		int yPos = 75;
 		for (int y = 0; y < 3; ++y) {
 			for (int x = 0; x < 9; ++x) {
-				this.addSlot(new Slot(playerInventoryIn, x + y * 9 + 9, xPos + x * 18, yPos + y * 18));
+				this.addSlot(new Slot(playerInventoryIn, x + y * 9 + 9, xPos + x * 18, yPos + y * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for (int x = 0; x < 9; ++x) {
-			this.addSlot(new Slot(playerInventoryIn, x, xPos + x * 18, yPos + 58));
+			this.addSlot(new Slot(playerInventoryIn, x, xPos + x * 18, yPos + 58, Slot.Section.HOTBAR));
 		}
 
 		this.validRecipe[0] = statueBE.hasValidRecipe() ? 1 : 0;
@@ -143,8 +143,8 @@ public class StatueTableMenu extends AbstractContainerMenu {
 	public class TableSlot extends ResourceHandlerSlot {
 		private final int index;
 
-		public TableSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition) {
-			super(itemHandler, itemHandler::set, index, xPosition, yPosition);
+		public TableSlot(ItemStacksResourceHandler itemHandler, int index, int xPosition, int yPosition, Section section) {
+			super(itemHandler, itemHandler::set, index, xPosition, yPosition, section);
 			this.index = index;
 		}
 

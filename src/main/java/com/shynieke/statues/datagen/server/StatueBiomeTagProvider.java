@@ -1,6 +1,5 @@
 package com.shynieke.statues.datagen.server;
 
-import com.shynieke.statues.Reference;
 import com.shynieke.statues.registry.StatueTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -17,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
 public class StatueBiomeTagProvider extends BiomeTagsProvider {
 
 	public StatueBiomeTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, Reference.MOD_ID);
+		super(output, lookupProvider);
 	}
 
 	@Override

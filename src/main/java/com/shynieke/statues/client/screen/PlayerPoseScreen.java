@@ -26,7 +26,6 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
@@ -112,7 +111,7 @@ public class PlayerPoseScreen extends Screen {
 
 		// Y Offset textbox
 		this.YOffsetTextField = new DecimalNumberFieldBox(this.font, 1 + offsetX, 1 + offsetY + rowOffset * 2, 38, 17, Component.translatable("statues.playerstatue.gui.label.y_offset"));
-		this.YOffsetTextField.setValue(String.valueOf((float) Mth.clamp(this.playerStatueData.yOffset, -1, 1)));
+		this.YOffsetTextField.setValue(String.valueOf((float) Math.clamp(this.playerStatueData.yOffset, -1, 1)));
 		this.YOffsetTextField.setMaxLength(5);
 		this.addRenderableWidget(this.YOffsetTextField);
 
@@ -209,8 +208,8 @@ public class PlayerPoseScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+	public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+		super.extractRenderState(guiGraphics);
 
 		// Draw gui title
 		guiGraphics.centeredText(font, I18n.get(String.format("%s.playerstatue.gui.title", Reference.MOD_ID)),

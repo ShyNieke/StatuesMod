@@ -1,24 +1,27 @@
 package com.shynieke.statues.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.shynieke.statues.datacomponent.StatueStats;
 import com.shynieke.statues.recipe.UpgradeType;
 import com.shynieke.statues.registry.StatueDataComponents;
 import com.shynieke.statues.registry.StatueTags;
 import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.loading.FMLLoader;
-import net.neoforged.neoforge.server.command.EnumArgument;
 
 import java.util.Arrays;
 import java.util.List;
@@ -28,15 +31,13 @@ public class StatuesCommands {
 	public static void initializeCommands(CommandDispatcher<CommandSourceStack> dispatcher) {
 		final LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("statues");
 
-		List<String> upgrades = Arrays.stream(UpgradeType.values())
-				.filter(value -> value != UpgradeType.CRAFTING).map(Enum::name).collect(Collectors.toList());
 
-		root.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+		root.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.literal("upgrade")
 						.then(Commands.argument("player", EntityArgument.player())
-								.then(Commands.argument("upgrade", EnumArgument.enumArgument(UpgradeType.class))
-										.suggests((cs, builder) -> SharedSuggestionProvider.suggest(upgrades, builder))
-										.then(Commands.argument("tier", IntegerArgumentType.integer(0))
+								.then(Commands.argument("upgrade", StringArgument.greedyString())
+										.suggests(suggestUpgrades())
+										.then(Commands.argument("tier", IntegerArgument.integer(0))
 												.executes(StatuesCommands::upgradeStatue)
 										)
 								)
@@ -44,15 +45,25 @@ public class StatuesCommands {
 				);
 
 		if (FMLLoader.getCurrentOrNull() != null && !FMLLoader.getCurrentOrNull().isProduction()) {
-			root.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+			root.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 					.then(Commands.literal("checkLoot")
 							.executes(StatuesDevCommands::checkLoot));
-			root.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+			root.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 					.then(Commands.literal("checkBlockEntity")
 							.executes(StatuesDevCommands::checkBlockEntity));
 		}
 
 		dispatcher.register(root);
+	}
+
+	private static SuggestionProvider<CommandSourceStack> suggestUpgrades() {
+		List<String> upgrades = Arrays.stream(UpgradeType.values())
+				.filter(value -> value != UpgradeType.CRAFTING).map(Enum::name).collect(Collectors.toList());
+
+		return SuggestionProviders.serverOnly(
+				(var0, context, builder) -> SuggestionContext
+						.suggest(upgrades, builder)
+		);
 	}
 
 	private static int upgradeStatue(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {

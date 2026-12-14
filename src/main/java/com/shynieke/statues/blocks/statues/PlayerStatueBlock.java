@@ -44,10 +44,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -66,7 +66,7 @@ public class PlayerStatueBlock extends AbstractBaseBlock {
 	public static final BooleanProperty ONLINE = BooleanProperty.create("online");
 
 	public PlayerStatueBlock(Properties builder) {
-		super(builder.sound(SoundType.STONE));
+		super(builder.sound(BlockSoundSets.STONE));
 		this.registerDefaultState(this.defaultBlockState()
 				.setValue(FACING, Direction.NORTH)
 				.setValue(WATERLOGGED, Boolean.FALSE)

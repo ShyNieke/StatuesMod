@@ -1,6 +1,5 @@
 package com.shynieke.statues.datagen;
 
-import com.shynieke.statues.Reference;
 import com.shynieke.statues.datagen.client.StatueLanguageProvider;
 import com.shynieke.statues.datagen.client.StatueModelProvider;
 import com.shynieke.statues.datagen.client.StatueSoundProvider;
@@ -13,14 +12,14 @@ import com.shynieke.statues.datagen.server.StatueItemTagProvider;
 import com.shynieke.statues.datagen.server.StatueLootProvider;
 import com.shynieke.statues.datagen.server.StatueRecipeProvider;
 import com.shynieke.statues.datagen.server.StatueVillagerTradesTagProvider;
-import com.shynieke.statues.datagen.server.curios.StatueCurioProvider;
 import com.shynieke.statues.handlers.TraderHandler;
 import com.shynieke.statues.registry.StatueJukeboxSongs;
 import com.shynieke.statues.registry.StatuePatterns;
 import com.shynieke.statues.registry.StatueTrims;
 import com.shynieke.statues.registry.StatuesIntProviders;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -31,31 +30,34 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public class StatuesDataGenerator {
 	@SubscribeEvent
 	static void onGatherRegistries(GatherDataRegistryEntriesEvent event) {
-		event.gatherFor(Reference.MOD_ID)
-				.add(Registries.TRIM_PATTERN, StatueTrims::bootstrap)
-				.add(Registries.JUKEBOX_SONG, StatueJukeboxSongs::bootstrap)
-				.add(Registries.VILLAGER_TRADE, TraderHandler::bootstrap)
-				.add(Registries.DECORATED_POT_PATTERN, StatuePatterns::bootstrap)
-				.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, StatueBiomeModifiers::bootstrap)
-				.add(RecipeProvider.asBootstrap(StatueRecipeProvider::new))
-				.add(Registries.ADVANCEMENT, StatueAdvancementProvider.create())
-				.add(Registries.CONTEXT_INT_PROVIDER, StatuesIntProviders::bootstrap)
-				.add(Registries.LOOT_TABLE, StatueLootProvider.create());
+		event.recipe(StatueRecipeProvider::new);
+		event.lootTable(
+				new LootTableProvider.SubProviderEntry(StatueLootProvider.StatueBlocks::new, LootContextParamSets.BLOCK),
+				new LootTableProvider.SubProviderEntry(StatueLootProvider.StatueEntities::new, LootContextParamSets.ENTITY)
+		);
+		event.advancement(StatueAdvancementProvider.StatueAdvancementGenerator::new);
+
+		event.add(Registries.TRIM_PATTERN, StatueTrims::bootstrap);
+		event.add(Registries.JUKEBOX_SONG, StatueJukeboxSongs::bootstrap);
+		event.add(Registries.VILLAGER_TRADE, TraderHandler::bootstrap);
+		event.add(Registries.DECORATED_POT_PATTERN, StatuePatterns::bootstrap);
+		event.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, StatueBiomeModifiers::bootstrap);
+		event.add(Registries.CONTEXT_INT_PROVIDER, StatuesIntProviders::bootstrap);
 	}
 
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		event.createProvider(StatueLanguageProvider::new);
-		event.createProvider(StatueSoundProvider::new);
-		event.createProvider(StatueModelProvider::new);
+		event.addProvider(StatueLanguageProvider::new);
+		event.addProvider(StatueSoundProvider::new);
+		event.addProvider(StatueModelProvider::new);
 
-		event.createProvider(StatueBlockTagProvider::new);
-		event.createProvider(StatueItemTagProvider::new);
-		event.createProvider(StatueBiomeTagProvider::new);
-		event.createProvider(StatueVillagerTradesTagProvider::new);
-		event.createProvider(StatueGLMProvider::new);
+		event.addProvider(StatueBlockTagProvider::new);
+		event.addProvider(StatueItemTagProvider::new);
+		event.addProvider(StatueBiomeTagProvider::new);
+		event.addProvider(StatueVillagerTradesTagProvider::new);
+		event.addProvider(StatueGLMProvider::new);
 
-//		event.createProvider(StatuePatchouliProvider::new);
-		event.createProvider(StatueCurioProvider::new);
+//		event.addProvider(StatuePatchouliProvider::new);
+//		event.addProvider(StatueCurioProvider::new);
 	}
 }

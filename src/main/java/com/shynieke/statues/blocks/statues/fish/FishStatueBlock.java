@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -22,10 +23,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -38,7 +39,7 @@ public class FishStatueBlock extends AbstractStatueBase {
 	private final int size;
 
 	public FishStatueBlock(Properties builder, int size) {
-		super(builder.sound(SoundType.STONE));
+		super(builder.sound(BlockSoundSets.STONE));
 		this.size = size;
 	}
 
@@ -115,7 +116,7 @@ public class FishStatueBlock extends AbstractStatueBase {
 	}
 
 	public static int fromColor(int color) {
-		return DyeColor.byId(color).getTextColor();
+		return CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.byId(color));
 	}
 
 	@Nullable

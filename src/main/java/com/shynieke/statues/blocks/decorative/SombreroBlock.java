@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.NoteBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -26,7 +26,7 @@ public class SombreroBlock extends AbstractBaseBlock {
 	private static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 8, 12);
 
 	public SombreroBlock(Properties properties) {
-		super(properties.sound(SoundType.STONE));
+		super(properties.sound(BlockSoundSets.STONE));
 	}
 
 	@Override

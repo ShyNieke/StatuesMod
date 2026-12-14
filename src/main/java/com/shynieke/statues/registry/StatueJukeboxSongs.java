@@ -23,13 +23,13 @@ public class StatueJukeboxSongs {
 	}
 
 	private static void register(
-			BootstrapContext<JukeboxSong> context, ResourceKey<JukeboxSong> songResourceKey,
-			Holder.Reference<SoundEvent> soundEventReference, int lengthInSeconds, int comparatorOutput
+			BootstrapContext<JukeboxSong> context, ResourceKey<JukeboxSong> registryKey, Holder<SoundEvent> soundEvent, int lengthInSeconds, int comparatorOutput
 	) {
 		context.register(
-				songResourceKey,
-				new JukeboxSong(soundEventReference,
-						Component.translatable(Util.makeDescriptionId("jukebox_song", songResourceKey.identifier())), (float) lengthInSeconds, comparatorOutput)
+				registryKey,
+				new JukeboxSong(
+						soundEvent, Component.translatable(Util.makeDescriptionId("jukebox_song", registryKey.identifier())), lengthInSeconds, comparatorOutput
+				)
 		);
 	}
 }

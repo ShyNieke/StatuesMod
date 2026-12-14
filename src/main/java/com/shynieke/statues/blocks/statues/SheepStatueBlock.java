@@ -21,8 +21,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.ValueInput;
@@ -39,7 +39,7 @@ public class SheepStatueBlock extends AbstractStatueBase {
 	private final DyeColor COLOR;
 
 	public SheepStatueBlock(Properties builder, DyeColor color) {
-		super(builder.sound(SoundType.STONE));
+		super(builder.sound(BlockSoundSets.STONE));
 		this.COLOR = color;
 		COLOR_DYE_STATUE_MAP.put(color, this);
 	}

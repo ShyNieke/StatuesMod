@@ -1,6 +1,5 @@
 package com.shynieke.statues.datagen.server;
 
-import com.shynieke.statues.Reference;
 import com.shynieke.statues.registry.StatueRegistry;
 import com.shynieke.statues.registry.StatueTags;
 import net.minecraft.core.HolderLookup;
@@ -11,40 +10,40 @@ import java.util.concurrent.CompletableFuture;
 
 public class StatueBlockTagProvider extends BlockTagsProvider {
 	public StatueBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, Reference.MOD_ID);
+		super(output, lookupProvider);
 	}
 
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
-		this.tag(StatueTags.STATUE_BLOCKS).add(StatueRegistry.ANGRY_BEE_STATUE.getKey(), StatueRegistry.BABY_ZOMBIE_STATUE.getKey(), StatueRegistry.BEE_STATUE.getKey(), StatueRegistry.TRANS_BEE_STATUE.getKey(), StatueRegistry.BLAZE_STATUE.getKey(),
-				StatueRegistry.BROWN_MOOSHROOM_STATUE.getKey(), StatueRegistry.CAMPFIRE_STATUE.getKey(), StatueRegistry.CAT_BLACK_STATUE.getKey(), StatueRegistry.CAT_BRITISH_SHORTHAIR_STATUE.getKey(), StatueRegistry.CAT_CALICO_STATUE.getKey(),
-				StatueRegistry.CAT_JELLIE_STATUE.getKey(), StatueRegistry.CAT_PERSIAN_STATUE.getKey(), StatueRegistry.CAT_RAGDOLL_STATUE.getKey(), StatueRegistry.CAT_RED_STATUE.getKey(), StatueRegistry.CAT_SIAMESE_STATUE.getKey(), StatueRegistry.CAT_TABBY_STATUE.getKey(),
-				StatueRegistry.CAT_TUXEDO_STATUE.getKey(), StatueRegistry.CAT_WHITE_STATUE.getKey(), StatueRegistry.CHICKEN_JOCKEY_STATUE.getKey(), StatueRegistry.CHICKEN_STATUE.getKey(), StatueRegistry.COD_STATUE.getKey(), StatueRegistry.COW_STATUE.getKey(),
-				StatueRegistry.CREEPER_STATUE.getKey(), StatueRegistry.DETECTIVE_PLATYPUS.getKey(), StatueRegistry.DOLPHIN_STATUE.getKey(), StatueRegistry.DROWNED_STATUE.getKey(), StatueRegistry.ELDER_GUARDIAN_STATUE.getKey(), StatueRegistry.ENDERMAN_STATUE.getKey(),
-				StatueRegistry.ENDERMITE_STATUE.getKey(), StatueRegistry.EVOKER_STATUE.getKey(), StatueRegistry.FLOOD_STATUE.getKey(), StatueRegistry.FOX_SNOW_STATUE.getKey(), StatueRegistry.FOX_STATUE.getKey(), StatueRegistry.GHAST_STATUE.getKey(), StatueRegistry.GUARDIAN_STATUE.getKey(),
-				StatueRegistry.HUSK_STATUE.getKey(), StatueRegistry.INFO_STATUE.getKey(), StatueRegistry.KING_CLUCK_STATUE.getKey(), StatueRegistry.MAGMA_STATUE.getKey(), StatueRegistry.MOOSHROOM_STATUE.getKey(), StatueRegistry.PANDA_ANGRY_STATUE.getKey(),
-				StatueRegistry.PANDA_BROWN_STATUE.getKey(), StatueRegistry.PANDA_LAZY_STATUE.getKey(), StatueRegistry.PANDA_NORMAL_STATUE.getKey(), StatueRegistry.PANDA_PLAYFUL_STATUE.getKey(), StatueRegistry.PANDA_WEAK_STATUE.getKey(),
-				StatueRegistry.PANDA_WORRIED_STATUE.getKey(), StatueRegistry.PIG_STATUE.getKey(), StatueRegistry.PILLAGER_STATUE.getKey(), StatueRegistry.PLAYER_STATUE.getKey(), StatueRegistry.PUFFERFISH_MEDIUM_STATUE.getKey(),
-				StatueRegistry.PUFFERFISH_SMALL_STATUE.getKey(), StatueRegistry.PUFFERFISH_STATUE.getKey(), StatueRegistry.RABBIT_BR_STATUE.getKey(), StatueRegistry.RABBIT_BS_STATUE.getKey(), StatueRegistry.RABBIT_BW_STATUE.getKey(),
-				StatueRegistry.RABBIT_GO_STATUE.getKey(), StatueRegistry.RABBIT_WH_STATUE.getKey(), StatueRegistry.RABBIT_WS_STATUE.getKey(), StatueRegistry.RAVAGER_STATUE.getKey(), StatueRegistry.SALMON_STATUE.getKey(), StatueRegistry.SHEEP_SHAVEN_STATUE.getKey(),
-				StatueRegistry.SHEEP_STATUE_BLACK.getKey(), StatueRegistry.SHEEP_STATUE_BLUE.getKey(), StatueRegistry.SHEEP_STATUE_BROWN.getKey(), StatueRegistry.SHEEP_STATUE_CYAN.getKey(), StatueRegistry.SHEEP_STATUE_GRAY.getKey(), StatueRegistry.SHEEP_STATUE_GREEN.getKey(),
-				StatueRegistry.SHEEP_STATUE_LIGHT_BLUE.getKey(), StatueRegistry.SHEEP_STATUE_LIGHT_GRAY.getKey(), StatueRegistry.SHEEP_STATUE_LIME.getKey(), StatueRegistry.SHEEP_STATUE_MAGENTA.getKey(), StatueRegistry.SHEEP_STATUE_ORANGE.getKey(),
-				StatueRegistry.SHEEP_STATUE_PINK.getKey(), StatueRegistry.SHEEP_STATUE_PURPLE.getKey(), StatueRegistry.SHEEP_STATUE_RED.getKey(), StatueRegistry.SHEEP_STATUE_WHITE.getKey(), StatueRegistry.SHEEP_STATUE_YELLOW.getKey(), StatueRegistry.SHULKER_STATUE.getKey(),
-				StatueRegistry.SLIME_STATUE.getKey(), StatueRegistry.SNOW_GOLEM_STATUE.getKey(), StatueRegistry.SPIDER_STATUE.getKey(), StatueRegistry.SQUID_STATUE.getKey(), StatueRegistry.TOTEM_OF_UNDYING_STATUE.getKey(), StatueRegistry.TROPICAL_FISH_B.getKey(),
-				StatueRegistry.TROPICAL_FISH_BB.getKey(), StatueRegistry.TROPICAL_FISH_BE.getKey(), StatueRegistry.TROPICAL_FISH_BM.getKey(), StatueRegistry.TROPICAL_FISH_BMB.getKey(), StatueRegistry.TROPICAL_FISH_BMS.getKey(), StatueRegistry.TROPICAL_FISH_E.getKey(),
-				StatueRegistry.TROPICAL_FISH_ES.getKey(), StatueRegistry.TROPICAL_FISH_HB.getKey(), StatueRegistry.TROPICAL_FISH_SB.getKey(), StatueRegistry.TROPICAL_FISH_SD.getKey(), StatueRegistry.TROPICAL_FISH_SS.getKey(), StatueRegistry.TURTLE_STATUE.getKey(),
-				StatueRegistry.VILLAGER_BR_STATUE.getKey(), StatueRegistry.VILLAGER_GR_STATUE.getKey(), StatueRegistry.VILLAGER_PU_STATUE.getKey(), StatueRegistry.VILLAGER_WH_STATUE.getKey(), StatueRegistry.VINDICATOR_STATUE.getKey(), StatueRegistry.WASTELAND_STATUE.getKey(),
-				StatueRegistry.WITCH_STATUE.getKey(), StatueRegistry.ZOMBIE_STATUE.getKey(), StatueRegistry.BUMBO_STATUE.getKey(), StatueRegistry.TROPIBEE.getKey(), StatueRegistry.EAGLE_RAY.getKey(), StatueRegistry.SLABFISH.getKey(), StatueRegistry.AZZARO.getKey(),
-				StatueRegistry.ALLAY_STATUE.getKey(), StatueRegistry.AXOLOTL_LUCY_STATUE.getKey(), StatueRegistry.AXOLOTL_WILD_STATUE.getKey(), StatueRegistry.AXOLOTL_GOLD_STATUE.getKey(), StatueRegistry.AXOLOTL_CYAN_STATUE.getKey(), StatueRegistry.AXOLOTL_BLUE_STATUE.getKey(),
-				StatueRegistry.FROG_TEMPERATE_STATUE.getKey(), StatueRegistry.FROG_WARM_STATUE.getKey(), StatueRegistry.FROG_COLD_STATUE.getKey(), StatueRegistry.TADPOLE_STATUE.getKey(), StatueRegistry.WARDEN_STATUE.getKey(), StatueRegistry.ZOMBIFIED_PIGLIN_STATUE.getKey());
+		this.tag(StatueTags.STATUE_BLOCKS).add(StatueRegistry.ANGRY_BEE_STATUE.key(), StatueRegistry.BABY_ZOMBIE_STATUE.key(), StatueRegistry.BEE_STATUE.key(), StatueRegistry.TRANS_BEE_STATUE.key(), StatueRegistry.BLAZE_STATUE.key(),
+				StatueRegistry.BROWN_MOOSHROOM_STATUE.key(), StatueRegistry.CAMPFIRE_STATUE.key(), StatueRegistry.CAT_BLACK_STATUE.key(), StatueRegistry.CAT_BRITISH_SHORTHAIR_STATUE.key(), StatueRegistry.CAT_CALICO_STATUE.key(),
+				StatueRegistry.CAT_JELLIE_STATUE.key(), StatueRegistry.CAT_PERSIAN_STATUE.key(), StatueRegistry.CAT_RAGDOLL_STATUE.key(), StatueRegistry.CAT_RED_STATUE.key(), StatueRegistry.CAT_SIAMESE_STATUE.key(), StatueRegistry.CAT_TABBY_STATUE.key(),
+				StatueRegistry.CAT_TUXEDO_STATUE.key(), StatueRegistry.CAT_WHITE_STATUE.key(), StatueRegistry.CHICKEN_JOCKEY_STATUE.key(), StatueRegistry.CHICKEN_STATUE.key(), StatueRegistry.COD_STATUE.key(), StatueRegistry.COW_STATUE.key(),
+				StatueRegistry.CREEPER_STATUE.key(), StatueRegistry.DETECTIVE_PLATYPUS.key(), StatueRegistry.DOLPHIN_STATUE.key(), StatueRegistry.DROWNED_STATUE.key(), StatueRegistry.ELDER_GUARDIAN_STATUE.key(), StatueRegistry.ENDERMAN_STATUE.key(),
+				StatueRegistry.ENDERMITE_STATUE.key(), StatueRegistry.EVOKER_STATUE.key(), StatueRegistry.FLOOD_STATUE.key(), StatueRegistry.FOX_SNOW_STATUE.key(), StatueRegistry.FOX_STATUE.key(), StatueRegistry.GHAST_STATUE.key(), StatueRegistry.GUARDIAN_STATUE.key(),
+				StatueRegistry.HUSK_STATUE.key(), StatueRegistry.INFO_STATUE.key(), StatueRegistry.KING_CLUCK_STATUE.key(), StatueRegistry.MAGMA_STATUE.key(), StatueRegistry.MOOSHROOM_STATUE.key(), StatueRegistry.PANDA_ANGRY_STATUE.key(),
+				StatueRegistry.PANDA_BROWN_STATUE.key(), StatueRegistry.PANDA_LAZY_STATUE.key(), StatueRegistry.PANDA_NORMAL_STATUE.key(), StatueRegistry.PANDA_PLAYFUL_STATUE.key(), StatueRegistry.PANDA_WEAK_STATUE.key(),
+				StatueRegistry.PANDA_WORRIED_STATUE.key(), StatueRegistry.PIG_STATUE.key(), StatueRegistry.PILLAGER_STATUE.key(), StatueRegistry.PLAYER_STATUE.key(), StatueRegistry.PUFFERFISH_MEDIUM_STATUE.key(),
+				StatueRegistry.PUFFERFISH_SMALL_STATUE.key(), StatueRegistry.PUFFERFISH_STATUE.key(), StatueRegistry.RABBIT_BR_STATUE.key(), StatueRegistry.RABBIT_BS_STATUE.key(), StatueRegistry.RABBIT_BW_STATUE.key(),
+				StatueRegistry.RABBIT_GO_STATUE.key(), StatueRegistry.RABBIT_WH_STATUE.key(), StatueRegistry.RABBIT_WS_STATUE.key(), StatueRegistry.RAVAGER_STATUE.key(), StatueRegistry.SALMON_STATUE.key(), StatueRegistry.SHEEP_SHAVEN_STATUE.key(),
+				StatueRegistry.SHEEP_STATUE_BLACK.key(), StatueRegistry.SHEEP_STATUE_BLUE.key(), StatueRegistry.SHEEP_STATUE_BROWN.key(), StatueRegistry.SHEEP_STATUE_CYAN.key(), StatueRegistry.SHEEP_STATUE_GRAY.key(), StatueRegistry.SHEEP_STATUE_GREEN.key(),
+				StatueRegistry.SHEEP_STATUE_LIGHT_BLUE.key(), StatueRegistry.SHEEP_STATUE_LIGHT_GRAY.key(), StatueRegistry.SHEEP_STATUE_LIME.key(), StatueRegistry.SHEEP_STATUE_MAGENTA.key(), StatueRegistry.SHEEP_STATUE_ORANGE.key(),
+				StatueRegistry.SHEEP_STATUE_PINK.key(), StatueRegistry.SHEEP_STATUE_PURPLE.key(), StatueRegistry.SHEEP_STATUE_RED.key(), StatueRegistry.SHEEP_STATUE_WHITE.key(), StatueRegistry.SHEEP_STATUE_YELLOW.key(), StatueRegistry.SHULKER_STATUE.key(),
+				StatueRegistry.SLIME_STATUE.key(), StatueRegistry.SNOW_GOLEM_STATUE.key(), StatueRegistry.SPIDER_STATUE.key(), StatueRegistry.SQUID_STATUE.key(), StatueRegistry.TOTEM_OF_UNDYING_STATUE.key(), StatueRegistry.TROPICAL_FISH_B.key(),
+				StatueRegistry.TROPICAL_FISH_BB.key(), StatueRegistry.TROPICAL_FISH_BE.key(), StatueRegistry.TROPICAL_FISH_BM.key(), StatueRegistry.TROPICAL_FISH_BMB.key(), StatueRegistry.TROPICAL_FISH_BMS.key(), StatueRegistry.TROPICAL_FISH_E.key(),
+				StatueRegistry.TROPICAL_FISH_ES.key(), StatueRegistry.TROPICAL_FISH_HB.key(), StatueRegistry.TROPICAL_FISH_SB.key(), StatueRegistry.TROPICAL_FISH_SD.key(), StatueRegistry.TROPICAL_FISH_SS.key(), StatueRegistry.TURTLE_STATUE.key(),
+				StatueRegistry.VILLAGER_BR_STATUE.key(), StatueRegistry.VILLAGER_GR_STATUE.key(), StatueRegistry.VILLAGER_PU_STATUE.key(), StatueRegistry.VILLAGER_WH_STATUE.key(), StatueRegistry.VINDICATOR_STATUE.key(), StatueRegistry.WASTELAND_STATUE.key(),
+				StatueRegistry.WITCH_STATUE.key(), StatueRegistry.ZOMBIE_STATUE.key(), StatueRegistry.BUMBO_STATUE.key(), StatueRegistry.TROPIBEE.key(), StatueRegistry.EAGLE_RAY.key(), StatueRegistry.SLABFISH.key(), StatueRegistry.AZZARO.key(),
+				StatueRegistry.ALLAY_STATUE.key(), StatueRegistry.AXOLOTL_LUCY_STATUE.key(), StatueRegistry.AXOLOTL_WILD_STATUE.key(), StatueRegistry.AXOLOTL_GOLD_STATUE.key(), StatueRegistry.AXOLOTL_CYAN_STATUE.key(), StatueRegistry.AXOLOTL_BLUE_STATUE.key(),
+				StatueRegistry.FROG_TEMPERATE_STATUE.key(), StatueRegistry.FROG_WARM_STATUE.key(), StatueRegistry.FROG_COLD_STATUE.key(), StatueRegistry.TADPOLE_STATUE.key(), StatueRegistry.WARDEN_STATUE.key(), StatueRegistry.ZOMBIFIED_PIGLIN_STATUE.key());
 
 		this.tag(StatueTags.IS_TROPICAL_FISH).add(
-				StatueRegistry.TROPICAL_FISH_B.getKey(), StatueRegistry.TROPICAL_FISH_BB.getKey(),
-				StatueRegistry.TROPICAL_FISH_BE.getKey(), StatueRegistry.TROPICAL_FISH_BM.getKey(),
-				StatueRegistry.TROPICAL_FISH_BMB.getKey(), StatueRegistry.TROPICAL_FISH_BMS.getKey(),
-				StatueRegistry.TROPICAL_FISH_E.getKey(), StatueRegistry.TROPICAL_FISH_ES.getKey(),
-				StatueRegistry.TROPICAL_FISH_HB.getKey(), StatueRegistry.TROPICAL_FISH_SB.getKey(),
-				StatueRegistry.TROPICAL_FISH_SD.getKey(), StatueRegistry.TROPICAL_FISH_SS.getKey()
+				StatueRegistry.TROPICAL_FISH_B.key(), StatueRegistry.TROPICAL_FISH_BB.key(),
+				StatueRegistry.TROPICAL_FISH_BE.key(), StatueRegistry.TROPICAL_FISH_BM.key(),
+				StatueRegistry.TROPICAL_FISH_BMB.key(), StatueRegistry.TROPICAL_FISH_BMS.key(),
+				StatueRegistry.TROPICAL_FISH_E.key(), StatueRegistry.TROPICAL_FISH_ES.key(),
+				StatueRegistry.TROPICAL_FISH_HB.key(), StatueRegistry.TROPICAL_FISH_SB.key(),
+				StatueRegistry.TROPICAL_FISH_SD.key(), StatueRegistry.TROPICAL_FISH_SS.key()
 		);
 	}
 }

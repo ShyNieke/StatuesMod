@@ -2,13 +2,12 @@ package com.shynieke.statues.datagen.server;
 
 import com.shynieke.statues.blocks.AbstractStatueBase;
 import com.shynieke.statues.registry.StatueRegistry;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.core.registries.SingleRegistryBootstrap;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.EntityLootSubProvider;
-import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.flag.FeatureFlags;
@@ -16,40 +15,27 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
-import java.util.List;
 import java.util.Set;
 import java.util.stream.Stream;
 
 public class StatueLootProvider {
 
-	public static SingleRegistryBootstrap<LootTable> create() {
-		return new LootTableProvider(
-				BuiltInLootTables.all(),
-				List.of(
-						new LootTableProvider.SubProviderEntry(StatueBlocks::new, LootContextParamSets.BLOCK),
-						new LootTableProvider.SubProviderEntry(StatueEntities::new, LootContextParamSets.ENTITY)
-				)
-		);
-	}
-
-	private static class StatueBlocks extends BlockLootSubProvider {
+	public static class StatueBlocks extends BlockLootSubProvider {
 
 		private final HolderGetter<Enchantment> enchantments;
 
-		protected StatueBlocks(LootTableSubProvider.Context context) {
+		public StatueBlocks(LootTableSubProvider.Context context) {
 			super(Set.of(), FeatureFlags.REGISTRY.allFlags(), context);
 			this.enchantments = context.lookup(Registries.ENCHANTMENT);
 		}
@@ -110,8 +96,8 @@ public class StatueLootProvider {
 		}
 	}
 
-	private static class StatueEntities extends EntityLootSubProvider {
-		protected StatueEntities(LootTableSubProvider.Context context) {
+	public static class StatueEntities extends EntityLootSubProvider {
+		public StatueEntities(LootTableSubProvider.Context context) {
 			super(FeatureFlags.REGISTRY.allFlags(), context);
 		}
 
@@ -128,8 +114,8 @@ public class StatueLootProvider {
 		}
 
 		@Override
-		protected Stream<EntityType<?>> getKnownEntityTypes() {
-			return StatueRegistry.ENTITIES.getEntries().stream().map(holder -> holder.get());
+		protected Stream<Holder.Reference<EntityType<?>>> getKnownEntityTypes() {
+			return StatueRegistry.ENTITIES.getEntries().stream().map(holder -> holder);
 		}
 	}
 }

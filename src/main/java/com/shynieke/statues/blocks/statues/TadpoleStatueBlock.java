@@ -8,7 +8,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -18,7 +18,7 @@ public class TadpoleStatueBlock extends AbstractStatueBase {
 	private static final VoxelShape SHAPE = Block.box(1.0D, 1.0D, 0.0D, 15.0D, 2.0D, 15.0D);
 
 	public TadpoleStatueBlock(Properties properties) {
-		super(properties.sound(SoundType.STONE).isRedstoneConductor(TadpoleStatueBlock::isntSolid));
+		super(properties.sound(BlockSoundSets.STONE).isRedstoneConductor(TadpoleStatueBlock::isntSolid));
 	}
 
 	@Override

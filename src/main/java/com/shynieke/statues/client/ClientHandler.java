@@ -1,5 +1,6 @@
 package com.shynieke.statues.client;
 
+import com.mojang.serialization.MapCodec;
 import com.shynieke.statues.Reference;
 import com.shynieke.statues.Statues;
 import com.shynieke.statues.blocks.tint.FishBlockTint;
@@ -16,9 +17,12 @@ import com.shynieke.statues.recipe.StatuesRecipeCache;
 import com.shynieke.statues.recipe.StatuesRecipes;
 import com.shynieke.statues.registry.StatueBlockEntities;
 import com.shynieke.statues.registry.StatueRegistry;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperty;
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -27,9 +31,9 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
-import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -41,10 +45,17 @@ import java.util.UUID;
 
 @EventBusSubscriber(Dist.CLIENT)
 public class ClientHandler {
+	public static final DependentDeferredRegister.MenuScreen MENU_SCREENS = DependentDeferredRegister.createMenuScreens(Reference.MOD_ID);
+	public static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERS = DependentDeferredRegister.createEntityRenderers(Reference.MOD_ID);
+	public static final DependentDeferredRegister.BlockEntityRenderers BLOCKENTITY_RENDERS = DependentDeferredRegister.createBlockEntityRenderers(Reference.MOD_ID);
+	public static final DeferredRegister<MapCodec<? extends RangeSelectItemModelProperty>> RANGE_SELECT_ITEM_MODEL_PROPERTIES = DeferredRegister.create(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, Reference.MOD_ID);
+	public static final DeferredRegister<MapCodec<? extends SpecialModelRenderer.Unbaked<?>>> SPECIAL_MODEL_RENDERER_TYPES = DeferredRegister.create(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Reference.MOD_ID);
+
 	public static final ModelLayerLocation PLAYER_STATUE = new ModelLayerLocation(Reference.modLoc("player_statue"), "player_statue");
 	public static final ModelLayerLocation PLAYER_STATUE_SLIM = new ModelLayerLocation(Reference.modLoc("player_statue_slim"), "player_statue_slim");
 	public static final List<UUID> SUPPORTER = new ArrayList<>();
 	public static final List<UUID> TRANSLATORS = new ArrayList<>();
+
 
 	@SubscribeEvent
 	public static void doClientStuff(final FMLClientSetupEvent event) {
@@ -92,31 +103,20 @@ public class ClientHandler {
 		StatuesRecipeCache.LOOT_RECIPES.addAll(event.getRecipeMap().byType(StatuesRecipes.LOOT_RECIPE.get()));
 	}
 
-	@SubscribeEvent
-	public static void registerRangeSelectProperties(final RegisterRangeSelectItemModelPropertyEvent event) {
-		event.register(Reference.modLoc("statue_compass_angle"), StatueCompassAngle.MAP_CODEC);
-	}
+	private static final DeferredHolder<?, ?> STATUE_COMPASS_ANGLE = RANGE_SELECT_ITEM_MODEL_PROPERTIES.register(
+			"statue_compass_angle", () -> StatueCompassAngle.MAP_CODEC
+	);
 
-	@SubscribeEvent
-	public static void onRegisterMenu(final RegisterMenuScreensEvent event) {
-		event.register(StatueRegistry.STATUE_TABLE_MENU.get(), StatueTableScreen::new);
-		event.register(StatueRegistry.SHULKER_STATUE_MENU.get(), ShulkerStatueScreen::new);
-	}
+	private static final DeferredHolder<?, ?> STATUE_TABLE_MENU = MENU_SCREENS.registerScreen(StatueRegistry.STATUE_TABLE_MENU, StatueTableScreen::new);
+	private static final DeferredHolder<?, ?> SHULKER_STATUE_MENU = MENU_SCREENS.registerScreen(StatueRegistry.SHULKER_STATUE_MENU, ShulkerStatueScreen::new);
 
-	@SubscribeEvent
-	public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-		event.registerBlockEntityRenderer(StatueBlockEntities.PLAYER.get(), PlayerBlockRenderer::new);
+	private static final DeferredHolder<?, ?> PLAYER_BE = BLOCKENTITY_RENDERS.registerRenderer(StatueBlockEntities.PLAYER, PlayerBlockRenderer::new);
+	private static final DeferredHolder<?, ?> STATUE_TABLE = BLOCKENTITY_RENDERS.registerRenderer(StatueBlockEntities.STATUE_TABLE, StatueTableBER::new);
 
-		event.registerEntityRenderer(StatueRegistry.PLAYER_STATUE_ENTITY.get(), PlayerStatueRenderer::new);
-		event.registerEntityRenderer(StatueRegistry.STATUE_BAT.get(), StatueBatRenderer::new);
+	private static final DeferredHolder<?, ?> PLAYER_STATUE_ENTITY = ENTITY_RENDERS.registerRenderer(StatueRegistry.PLAYER_STATUE_ENTITY, PlayerStatueRenderer::new);
+	private static final DeferredHolder<?, ?> STATUE_BAT = ENTITY_RENDERS.registerRenderer(StatueRegistry.STATUE_BAT, StatueBatRenderer::new);
 
-		event.registerBlockEntityRenderer(StatueBlockEntities.STATUE_TABLE.get(), StatueTableBER::new);
-	}
-
-	@SubscribeEvent
-	public static void registerSpecialModelRenderers(RegisterSpecialModelRendererEvent event) {
-		event.register(Reference.modLoc("player"), PlayerSpecialRenderer.Unbaked.MAP_CODEC);
-	}
+	private static final DeferredHolder<?, ?> PLAYER_SPECIAL_MODEL_RENDERER = SPECIAL_MODEL_RENDERER_TYPES.register("player", () -> PlayerSpecialRenderer.Unbaked.MAP_CODEC);
 
 	@SubscribeEvent
 	public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {

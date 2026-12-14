@@ -4,7 +4,7 @@ import com.shynieke.statues.blocks.AbstractBaseBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -14,7 +14,7 @@ public class BumboStatueBlock extends AbstractBaseBlock implements IDecorativeSt
 	private static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 16, 12);
 
 	public BumboStatueBlock(Properties properties) {
-		super(properties.sound(SoundType.STONE));
+		super(properties.sound(BlockSoundSets.STONE));
 	}
 
 	@Override

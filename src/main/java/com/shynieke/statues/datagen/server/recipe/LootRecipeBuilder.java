@@ -125,7 +125,7 @@ public class LootRecipeBuilder implements RecipeBuilder {
 
 	@Override
 	public void save(RecipeOutput recipeOutput) {
-		Identifier itemKey = this.statueIngredient.getValues().get(0).getKey().identifier();
+		Identifier itemKey = this.statueIngredient.getValues().get(0).key().identifier();
 		Identifier recipeID = Identifier.fromNamespaceAndPath(itemKey.getNamespace(), "loot/" + itemKey.getPath());
 
 		save(recipeOutput, ResourceKey.create(Registries.RECIPE, recipeID));

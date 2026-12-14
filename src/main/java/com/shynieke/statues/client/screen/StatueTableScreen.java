@@ -5,9 +5,9 @@ import com.shynieke.statues.menu.StatueTableMenu;
 import com.shynieke.statues.network.message.StatueTableData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -48,18 +48,14 @@ public class StatueTableScreen extends AbstractContainerScreen<StatueTableMenu> 
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-		super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-		this.extractTooltip(guiGraphics, mouseX, mouseY);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
-	}
-
-	@Override
-	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
+		final int mouseX = graphics.mouseX();
+		final int mouseY = graphics.mouseY();
 		int actualMouseX = mouseX - ((this.width - this.imageWidth) / 2);
 		int actualMouseY = mouseY - ((this.height - this.imageHeight) / 2);
 
@@ -72,7 +68,7 @@ public class StatueTableScreen extends AbstractContainerScreen<StatueTableMenu> 
 				text.add(Component.translatable("gui.statues.statue_table.invalid_recipe.tooltip")
 						.withStyle(ChatFormatting.RED));
 			}
-			guiGraphics.setComponentTooltipForNextFrame(font, text, actualMouseX, actualMouseY);
+			graphics.setComponentTooltipForNextFrame(font, text, actualMouseX, actualMouseY);
 		}
 	}
 }

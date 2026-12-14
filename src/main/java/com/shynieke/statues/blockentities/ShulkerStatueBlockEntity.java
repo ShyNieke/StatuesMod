@@ -5,6 +5,7 @@ import com.shynieke.statues.menu.ShulkerStatueMenu;
 import com.shynieke.statues.registry.StatueBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.MenuProvider;
@@ -48,7 +49,7 @@ public class ShulkerStatueBlockEntity extends StatueBlockEntity implements MenuP
 	@Override
 	public void onSpecialInteract(Level level, BlockPos pos, BlockState state, Player player, InteractionHand handIn, BlockHitResult result) {
 		if (!level.isClientSide() && !player.isCrouching()) {
-			player.openMenu(this, pos);
+			player.openMenu(this);
 		}
 	}
 
@@ -91,6 +92,11 @@ public class ShulkerStatueBlockEntity extends StatueBlockEntity implements MenuP
 	@Override
 	public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
 		return new ShulkerStatueMenu(id, inventory, this);
+	}
+
+	@Override
+	public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+		buffer.writeBlockPos(getBlockPos());
 	}
 
 	@Override

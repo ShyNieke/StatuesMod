@@ -15,13 +15,10 @@ import com.shynieke.statues.registry.StatueLootModifiers;
 import com.shynieke.statues.registry.StatueRegistry;
 import com.shynieke.statues.registry.StatueSerializers;
 import com.shynieke.statues.registry.StatueSounds;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -31,7 +28,7 @@ import org.slf4j.Logger;
 public class Statues {
 	public static final Logger LOGGER = LogUtils.getLogger();
 
-	public Statues(IEventBus eventBus, Dist dist, ModContainer container) {
+	public Statues(IEventBus eventBus, ModContainer container) {
 		container.registerConfig(ModConfig.Type.LOCAL, StatuesConfig.commonSpec);
 		eventBus.register(StatuesConfig.class);
 
@@ -59,11 +56,6 @@ public class Statues {
 		NeoForge.EVENT_BUS.register(new SpecialHandler()); //Used for the Etho Statue
 
 		NeoForge.EVENT_BUS.addListener(this::onDatapackSync);
-
-		if (dist.isClient()) {
-			container.registerConfig(ModConfig.Type.CLIENT, StatuesConfig.clientSpec);
-			container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-		}
 	}
 
 	public void onDatapackSync(OnDatapackSyncEvent event) {

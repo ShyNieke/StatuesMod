@@ -100,12 +100,13 @@ import net.minecraft.world.item.SmithingTemplateItem;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FlowerBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -120,12 +121,12 @@ public class StatueRegistry {
 	public static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(Reference.MOD_ID);
 	public static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, Reference.MOD_ID);
 
-	public static final Supplier<MenuType<StatueTableMenu>> STATUE_TABLE_MENU = MENU_TYPES.register("statue_table", () ->
+	public static final DeferredHolder<MenuType<?>, MenuType<StatueTableMenu>> STATUE_TABLE_MENU = MENU_TYPES.register("statue_table", () ->
 			IMenuTypeExtension.create(StatueTableMenu::new));
-	public static final Supplier<MenuType<ShulkerStatueMenu>> SHULKER_STATUE_MENU = MENU_TYPES.register("shulker_statue", () ->
+	public static final DeferredHolder<MenuType<?>, MenuType<ShulkerStatueMenu>> SHULKER_STATUE_MENU = MENU_TYPES.register("shulker_statue", () ->
 			IMenuTypeExtension.create(ShulkerStatueMenu::new));
 
-	public static final Supplier<EntityType<PlayerStatue>> PLAYER_STATUE_ENTITY = ENTITIES.registerEntityType("player_statue",
+	public static final DeferredHolder<EntityType<?>, EntityType<PlayerStatue>> PLAYER_STATUE_ENTITY = ENTITIES.registerEntityType("player_statue",
 			PlayerStatue::new,
 			MobCategory.MISC,
 			builder -> builder
@@ -135,7 +136,7 @@ public class StatueRegistry {
 					.clientTrackingRange(32)
 					.updateInterval(2)
 	);
-	public static final Supplier<EntityType<StatueBatEntity>> STATUE_BAT = ENTITIES.registerEntityType("statue_bat",
+	public static final DeferredHolder<EntityType<?>, EntityType<StatueBatEntity>> STATUE_BAT = ENTITIES.registerEntityType("statue_bat",
 			StatueBatEntity::new,
 			MobCategory.AMBIENT,
 			builder -> builder
@@ -264,7 +265,6 @@ public class StatueRegistry {
 	public static final DeferredBlock<ZombifiedPiglinStatueBlock> ZOMBIFIED_PIGLIN_STATUE = registerStatue("zombified_piglin_statue", () -> new ZombifiedPiglinStatueBlock(blockBuilder("zombified_piglin_statue")));
 
 
-
 	public static final DeferredBlock<DisplayStandBlock> DISPLAY_STAND = registerBlock("display_stand", () -> new DisplayStandBlock(blockBuilder("display_stand")));
 	public static final DeferredBlock<BumboStatueBlock> BUMBO_STATUE = registerBlock("bumbo_statue", () -> new BumboStatueBlock(blockBuilder("bumbo_statue")));
 	public static final DeferredBlock<PebbleBlock> PEBBLE = registerBlock("pebble", () -> new PebbleBlock(blockBuilder("pebble")));
@@ -279,7 +279,7 @@ public class StatueRegistry {
 					.mapColor(MapColor.PLANT)
 					.noCollision()
 					.instabreak()
-					.sound(SoundType.GRASS)
+					.sound(BlockSoundSets.GRASS)
 					.offsetType(BlockBehaviour.OffsetType.XZ)
 					.pushReaction(PushReaction.POPPED));
 	public static final DeferredBlock<CoreFlowerCropBlock> CORE_FLOWER_CROP = BLOCKS.registerBlock("core_flower_crop", CoreFlowerCropBlock::new,
@@ -288,7 +288,7 @@ public class StatueRegistry {
 					.noCollision()
 					.randomTicks()
 					.instabreak()
-					.sound(SoundType.CROP)
+					.sound(BlockSoundSets.CROP)
 					.pushReaction(PushReaction.POPPED));
 
 	public static final DeferredItem<Item> CUP = ITEMS.registerItem("cup", (properties) -> new Item(properties.food(StatueFoods.CUP)));
@@ -307,7 +307,7 @@ public class StatueRegistry {
 	public static final DeferredItem<Item> STATUE_CORE_POTTERY_SHERD = ITEMS.registerItem("statue_core_pottery_sherd", (properties) -> SmithingTemplateItem.createArmorTrimTemplate(properties.rarity(Rarity.RARE)));
 
 	public static final DeferredItem<PlayerStatueSpawnItem> PLAYER_STATUE_SPAWN_EGG = ITEMS.registerItem("player_statue_spawn_egg", PlayerStatueSpawnItem::new);
-	public static final DeferredItem<SpawnEggItem> STATUE_BAT_SPAWN_EGG = ITEMS.registerItem("statue_bat_spawn_egg", (properties) -> new SpawnEggItem(properties.spawnEgg(StatueRegistry.STATUE_BAT.get()))); //3421236, 3556687
+	public static final DeferredItem<SpawnEggItem> STATUE_BAT_SPAWN_EGG = ITEMS.registerItem("statue_bat_spawn_egg", (properties) -> new SpawnEggItem(properties.spawns(StatueRegistry.STATUE_BAT.get()))); //3421236, 3556687
 
 	public static <B extends Block> DeferredBlock<B> registerStatue(String name, Supplier<? extends B> supplier) {
 		DeferredBlock<B> block = StatueRegistry.BLOCKS.register(name, supplier);
@@ -342,7 +342,7 @@ public class StatueRegistry {
 	}
 
 
-	public static final Supplier<CreativeModeTab> STATUES_BLOCKS = CREATIVE_MODE_TABS.register("blocks", () -> CreativeModeTab.builder()
+	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> STATUES_BLOCKS = CREATIVE_MODE_TABS.register("blocks", () -> CreativeModeTab.builder()
 			.icon(() -> new ItemStack(StatueRegistry.SLIME_STATUE.get()))
 			.withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
 			.title(Component.translatable("itemGroup.statues.blocks"))
@@ -350,7 +350,7 @@ public class StatueRegistry {
 				List<ItemStack> stacks = StatueRegistry.BLOCKS.getEntries().stream().map(reg -> new ItemStack(reg.get())).toList();
 				output.acceptAll(stacks);
 			}).build());
-	public static final Supplier<CreativeModeTab> STATUES_ITEMS = CREATIVE_MODE_TABS.register("items", () -> CreativeModeTab.builder()
+	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> STATUES_ITEMS = CREATIVE_MODE_TABS.register("items", () -> CreativeModeTab.builder()
 			.icon(() -> new ItemStack(StatueRegistry.STATUE_CORE.get()))
 			.withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
 			.title(Component.translatable("itemGroup.statues.items"))

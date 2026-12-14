@@ -24,7 +24,6 @@ import net.minecraft.server.players.OldUsersConverter;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -197,7 +196,7 @@ public class PlayerStatue extends Avatar {
 	}
 
 	public void setYOffset(float yOffset) {
-		entityData.set(Y_OFFSET, Mth.clamp(yOffset, -1, 1));
+		entityData.set(Y_OFFSET, Math.clamp(yOffset, -1, 1));
 	}
 
 	public float getYOffsetData() {

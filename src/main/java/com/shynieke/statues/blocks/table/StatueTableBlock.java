@@ -46,7 +46,7 @@ public class StatueTableBlock extends AbstractBaseBlock {
 		if (blockentity instanceof StatueTableBlockEntity statueTableBlockEntity) {
 			if (!level.isClientSide()) {
 				statueTableBlockEntity.hasValidRecipe();
-				playerIn.openMenu(statueTableBlockEntity, pos);
+				playerIn.openMenu(statueTableBlockEntity);
 			}
 
 			return InteractionResult.SUCCESS;

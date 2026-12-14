@@ -52,7 +52,7 @@ public class EnumCycleButton<T extends Enum<T>> extends Button {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+	protected void extractContents(GuiGraphicsExtractor guiGraphics) {
 		this.extractDefaultSprite(guiGraphics);
 		this.extractDefaultLabel(guiGraphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
 	}

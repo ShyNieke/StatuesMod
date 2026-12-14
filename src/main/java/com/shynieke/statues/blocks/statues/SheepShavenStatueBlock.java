@@ -11,7 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -21,7 +21,7 @@ public class SheepShavenStatueBlock extends AbstractStatueBase {
 	private static final VoxelShape NORTH_WEST_SHAPE = Block.box(3.5D, 0.0D, 5.0D, 12.5D, 8.0D, 11.0D);
 
 	public SheepShavenStatueBlock(Properties builder) {
-		super(builder.sound(SoundType.STONE));
+		super(builder.sound(BlockSoundSets.STONE));
 	}
 
 	@Override

@@ -7,8 +7,6 @@ plugins {
     id 'com.modrinth.minotaur' version "2.+"
 }
 
-version = "${version}"
-group = "${mod_group}"
 base {
     archivesName = "${mod_archive_name}-${mc_version}"
 }
@@ -117,22 +115,20 @@ repositories {
 }
 
 dependencies {
-    implementation "net.neoforged:neoforge:${neo_version}"
-
     compileOnly "mezz.jei:jei-${jei_minecraft}-neoforge-api:${jei_version}"
-//    localRuntime "mezz.jei:jei-${jei_minecraft}-neoforge:${jei_version}"
+    localRuntime "mezz.jei:jei-${jei_minecraft}-neoforge:${jei_version}"
 
-    compileOnly "me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}"
-    compileOnly "dev.architectury:architectury-neoforge:${architectury_version}"
-    compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:${rei_version}"
-    compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:${rei_version}"
+//    compileOnly "me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}"
+//    compileOnly "dev.architectury:architectury-neoforge:${architectury_version}"
+//    compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:${rei_version}"
+//    compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:${rei_version}"
 
-    compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
+//    compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
 
 //    implementation "com.blamejared.crafttweaker:CraftTweaker-neoforge-${mc_version}:${crafttweaker_version}"
 
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
-    localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+//    localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 
 //    compileOnly "vazkii.patchouli:patchouli-neoforge:${patchouli_version}"
 //    localRuntime "vazkii.patchouli:patchouli-neoforge:${patchouli_version}"
@@ -141,7 +137,7 @@ dependencies {
 //    localRuntime "xyz.brassgoggledcoders:PatchouliProvider:${patchouli_provider_version}"
 
     compileOnly "curse.maven:jade-324717:${jade_id}" //Jade (WAILA)
-    localRuntime "curse.maven:jade-324717:${jade_id}" //Jade (WAILA)
+//    localRuntime "curse.maven:jade-324717:${jade_id}" //Jade (WAILA)
 //    compileOnly "curse.maven:TheOneProbe-245211:5836106" //The One probe (TOP)
 
 //    localRuntime "curse.maven:powah-rearchitected-633483:5608949" //Powah
@@ -154,7 +150,7 @@ jar {
                 "Specification-Vendor"    : "ShyNieke",
                 "Specification-Version"   : "1", // We are version 1 of ourselves
                 "Implementation-Title"    : project.name,
-                "Implementation-Version"  : project.jar.archiveVersion,
+                "Implementation-Version"  : project.version,
                 "Implementation-Vendor"   : "ShyNieke",
                 "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
@@ -164,9 +160,7 @@ jar {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
-            groupId project.group
-            artifactId base.archivesName.get()
-            version project.version
+            artifactId = base.archivesName.get()
             from components.java
         }
     }
@@ -198,7 +192,7 @@ if (System.getenv().CURSEFORGE_KEY) {
         mainFile.changelogType = 'markdown'
 
         mainFile.addOptional("jade")
-        mainFile.addOptional("roughly-enough-items")
+//        mainFile.addOptional("roughly-enough-items")
         mainFile.addOptional("jei")
         mainFile.addOptional("curios")
 //        mainFile.addOptional("the-cactus-mod")
@@ -212,17 +206,17 @@ if (System.getenv().MODRINTH_KEY) {
         projectId = project.modrinth_id
         versionType = "beta"
         versionName = "${mod_name} ${mc_version}"
-        versionNumber = project.version
+        versionNumber = project.version.toString()
         uploadFile = jar
         changelog = file("$project.rootDir/changelog.md").text
-        gameVersions = ["${mc_version}"]
+        gameVersions = [mc_version]
         loaders = ["neoforge"]
 
         dependencies {
             optional.project "curios"
 //            optional.project "the-cactus-mod"
             optional.project "jade"
-            optional.project "rei"
+//            optional.project "rei"
             optional.project "jei"
 //            optional.project "patchouli"
         }

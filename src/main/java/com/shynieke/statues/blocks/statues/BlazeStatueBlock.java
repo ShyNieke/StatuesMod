@@ -8,7 +8,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -17,7 +17,7 @@ public class BlazeStatueBlock extends AbstractStatueBase {
 	private static final VoxelShape SHAPE = Block.box(4.0D, 1.0D, 4.0D, 12.0D, 9.5D, 12.0D);
 
 	public BlazeStatueBlock(Properties builder) {
-		super(builder.sound(SoundType.STONE).lightLevel((p_235418_0_) -> 8));
+		super(builder.sound(BlockSoundSets.STONE).lightLevel((p_235418_0_) -> 8));
 	}
 
 	@Override

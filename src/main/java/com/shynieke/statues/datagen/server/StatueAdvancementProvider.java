@@ -40,7 +40,7 @@ public class StatueAdvancementProvider {
 	public static class StatueAdvancementGenerator extends AdvancementSubProvider {
 		private final HolderGetter<Block> blocks;
 
-		protected StatueAdvancementGenerator(BootstrapContext<Advancement> output) {
+		public StatueAdvancementGenerator(BootstrapContext<Advancement> output) {
 			super(output);
 			this.blocks = output.lookup(Registries.BLOCK);
 		}

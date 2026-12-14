@@ -5,13 +5,13 @@ import com.shynieke.statues.registry.StatueSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class WastelandStatueBlock extends AbstractStatueBase {
 
 	public WastelandStatueBlock(Properties builder) {
-		super(builder.sound(SoundType.STONE));
+		super(builder.sound(BlockSoundSets.STONE));
 	}
 
 	@Override

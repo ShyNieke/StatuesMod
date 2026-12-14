@@ -25,13 +25,7 @@ import java.util.function.Consumer;
 public class StatueBlockItem extends BlockItem {
 
 	public StatueBlockItem(Block blockIn, Item.Properties builder) {
-		super(blockIn, builder.useBlockDescriptionPrefix());
-	}
-
-	@Nullable
-	@Override
-	public EquipmentSlot getEquipmentSlot(ItemStack stack) {
-		return EquipmentSlot.HEAD;
+		super(blockIn, builder.equippable(EquipmentSlot.HEAD).useBlockDescriptionPrefix());
 	}
 
 	public boolean isBaby() {

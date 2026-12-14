@@ -16,7 +16,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -27,13 +27,13 @@ public class PigStatueBlock extends AbstractStatueBase {
 	private static final VoxelShape SHAPE = Block.box(5.0D, 0.0D, 5.0D, 11.0D, 5.5D, 11.0D);
 
 	public PigStatueBlock(Properties builder) {
-		super(builder.sound(SoundType.STONE));
+		super(builder.sound(BlockSoundSets.STONE));
 	}
 
 	@Override
 	public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
 		if (this.isDecorative(state) && placer != null) {
-			if (level.getBlockState(pos.below()).is(Tags.Blocks.SANDS)) {
+			if (level.getBlockState(pos.below()).is(Tags.BlockItems.SANDS.block())) {
 				BlockPos downPos = pos.below();
 				level.addParticle(ParticleTypes.EXPLOSION, downPos.getX(), downPos.getY(), downPos.getZ(), 1.0D, 0.0D, 0.0D);
 				BlockState wastelandState = StatueRegistry.WASTELAND_STATUE.get().defaultBlockState().setValue(FACING, placer.getDirection().getOpposite());
@@ -64,6 +64,6 @@ public class PigStatueBlock extends AbstractStatueBase {
 
 	@Override
 	public SoundEvent getSound(BlockState state) {
-		return SoundEvents.PIG_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().value();
+		return SoundEvents.PIG_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().orElseThrow().value();
 	}
 }

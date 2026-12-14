@@ -11,11 +11,11 @@ import com.shynieke.statues.storage.StatueSavedData;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -164,21 +164,9 @@ public abstract class AbstractStatueBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider lookupProvider) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider lookupProvider) {
 		CompoundTag tag = new CompoundTag();
 		try (ProblemReporter.ScopedCollector problemreporter$scopedcollector = new ProblemReporter.ScopedCollector(Statues.LOGGER)) {
-			TagValueOutput output = TagValueOutput.createWithContext(problemreporter$scopedcollector, lookupProvider);
-			this.saveAdditional(output);
-			tag.merge(output.buildResult());
-		}
-		return tag;
-	}
-
-	@Override
-	public CompoundTag getPersistentData() {
-		CompoundTag tag = new CompoundTag();
-		try (ProblemReporter.ScopedCollector problemreporter$scopedcollector = new ProblemReporter.ScopedCollector(Statues.LOGGER)) {
-			HolderLookup.Provider lookupProvider = this.level != null ? this.level.registryAccess() : VanillaRegistries.createWorldLookup();
 			TagValueOutput output = TagValueOutput.createWithContext(problemreporter$scopedcollector, lookupProvider);
 			this.saveAdditional(output);
 			tag.merge(output.buildResult());
@@ -410,7 +398,14 @@ public abstract class AbstractStatueBlockEntity extends BlockEntity {
 		IntList colorList = IntList.of(colors);
 		byte type = (byte) (rand.nextInt(3) + 1);
 		type = type == 3 ? 4 : type;
-		FireworkExplosion explosion = new FireworkExplosion(FireworkExplosion.Shape.byId(type), colorList, IntList.of(), true, true);
+		FireworkExplosion.Shape shape = FireworkExplosion.Shape.SMALL_BALL;
+		for (FireworkExplosion.Shape testShape : FireworkExplosion.Shape.values()) {
+			if (testShape.getId() == type) {
+				shape = testShape;
+				break;
+			}
+		}
+		FireworkExplosion explosion = new FireworkExplosion(shape, colorList, IntList.of(), true, true);
 		explosions.add(explosion);
 
 		Fireworks fireworks = new Fireworks(1, explosions);
